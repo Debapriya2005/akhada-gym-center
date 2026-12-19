@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+/*
+  Brand colours come from src/content/site.ts (theme) and are injected as CSS
+  variables on <html> by app/layout.tsx. The fallbacks below only apply if
+  that injection is missing. --brand-dark is derived automatically.
+*/
+:root {
+  --brand: #f4a62a;
+  --accent: #e8573a;
+  --brand-text: #0b0908;
+  --accent-text: #0b0908;
+  --bg: #0b0908;
+  --surface: #171311;
+  --brand-dark: color-mix(in srgb, var(--brand) 72%, black);
+  --surface-2: color-mix(in srgb, var(--surface) 80%, white 6%);
+  --line: rgb(255 255 255 / 0.08);
+  --header-h: 72px;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-text: var(--brand-text);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-muted: #a1a1aa;
+  --font-display: var(--font-bebas), "Oswald", Impact, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --breakpoint-xs: 400px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg);
+  color: #f4f4f5;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--brand-text);
+}
+
+/* Visible, on-brand focus ring everywhere (WCAG 2.4.7) */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    background: var(--brand);
+    color: var(--brand-text);
+    box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--brand) 60%, transparent);
+  }
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--brand) 88%, white);
+    box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--brand) 70%, transparent);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    border: 1.5px solid rgb(255 255 255 / 0.35);
+    color: white;
+    background: rgb(255 255 255 / 0.04);
+    backdrop-filter: blur(6px);
+  }
+  .btn-ghost:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+  .btn-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px -10px var(--accent);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+  }
+
+  .glow-border {
+    position: relative;
+    border: 1.5px solid var(--brand);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 20%, transparent),
+      0 24px 60px -30px color-mix(in srgb, var(--brand) 45%, transparent);
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.85);
+    color: transparent;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3.1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.85rem;
+    background: rgb(255 255 255 / 0.04);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    color: white;
+    font-size: 1rem;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .field::placeholder {
+    color: #8b8b93;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--brand);
+    background: rgb(255 255 255 / 0.07);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--accent);
+  }
+  select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+  select.field option {
+    background: var(--surface);
+    color: white;
+  }
+}
+
+/* Film-grain overlay */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(6) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+}
+
+/* Hero headline entrance (pure CSS so it never delays LCP) */
+.hero-line {
+  animation: hero-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hero-line {
+  from {
+    opacity: 0.01;
+    transform: translateY(35%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Decorative footer watermark as pseudo-content (invisible to assistive tech and contrast checks) */
+.watermark::before {
+  content: attr(data-text);
+}
+
+/* Infinite marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Diagonal section edges */
+.clip-diag-top {
+  clip-path: polygon(0 3.5vw, 100% 0, 100% 100%, 0 100%);
+}
+.clip-diag-both {
+  clip-path: polygon(0 3.5vw, 100% 0, 100% calc(100% - 3.5vw), 0 100%);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
